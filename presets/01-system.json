@@ -1,0 +1,84 @@
+[
+  {
+    "type": "group",
+    "style": "icon",
+    "align": "right",
+    "bordered": false,
+    "image": {
+      "systemName": "sun.max"
+    },
+    "items": [
+      {
+        "type": "close",
+        "align": "left"
+      },
+      {
+        "type": "brightness",
+        "align": "right",
+        "width": 240,
+        "refreshInterval": 0.5
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "style": "icon",
+    "align": "right",
+    "bordered": false,
+    "image": {
+      "systemName": "light.max"
+    },
+    "items": [
+      {
+        "type": "close",
+        "align": "left"
+      },
+      {
+        "type": "keyboardBrightness",
+        "align": "right",
+        "width": 240,
+        "refreshInterval": 0.5
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "style": "icon",
+    "align": "right",
+    "bordered": false,
+    "image": {
+      "systemName": "speaker.wave.2"
+    },
+    "items": [
+      {
+        "type": "close",
+        "align": "left"
+      },
+      {
+        "type": "mute",
+        "align": "right",
+        "width": 36,
+        "bordered": false,
+        "image": {
+          "systemName": "speaker.slash"
+        }
+      },
+      {
+        "type": "volume",
+        "align": "right",
+        "width": 240
+      }
+    ]
+  },
+  {
+    "type": "battery",
+    "align": "right",
+    "bordered": false
+  },
+  {
+    "type": "timeButton",
+    "formatTemplate": "HH:mm",
+    "align": "right",
+    "bordered": false
+  }
+]

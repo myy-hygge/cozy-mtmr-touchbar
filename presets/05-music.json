@@ -1,0 +1,29 @@
+[
+  {
+    "type": "shellScriptTitledButton",
+    "align": "center",
+    "bordered": false,
+    "refreshInterval": 1.0,
+    "source": {
+      "inline": "/bin/cat __HOME__/.config/mtmr-touchbar/cache/music-status.json 2>/dev/null || true"
+    },
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "hidKey",
+        "keycode": 16
+      },
+      {
+        "trigger": "doubleTap",
+        "action": "hidKey",
+        "keycode": 17
+      },
+      {
+        "trigger": "longTap",
+        "action": "shellScript",
+        "executablePath": "__HOME__/.config/mtmr-touchbar/bin/mtmr-hub",
+        "shellArguments": ["--open-music-app"]
+      }
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "width": 720,
+  "height": 30,
+  "fps": 10,
+  "weather": "clear",
+  "timeOverride": null,
+  "layers": {
+    "cloudSpeedMin": 1.2,
+    "cloudSpeedMax": 2.6,
+    "hillParallaxFactor": 0.14,
+    "windowGlowPeriod": 2.6,
+    "foliageSwayPeriod": 1.9,
+    "smokeInterval": 1.5
+  },
+  "cat": {
+    "walkSpeed": 12.0,
+    "minX": 30,
+    "maxX": 678,
+    "groundY": 25
+  },
+  "effects": {
+    "maxFireflies": 10,
+    "maxLeaves": 5,
+    "maxButterflies": 3,
+    "maxWeatherParticles": 32
+  }
+}

@@ -1,0 +1,39 @@
+# macOS Finder metadata
+.DS_Store
+._*
+
+# Logs and runtime caches
+*.log
+cache/
+logs/
+
+# Backups and local staging/build outputs
+backups/
+bin/
+build/
+.build/
+dist/
+*.o
+*.dSYM/
+*.app/
+
+# Compiled binaries
+mtmr-hub
+MTMR
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*~
+.pytest_cache/
+__pycache__/
+*.py[cod]
+
+# Local user-specific configuration and rendered outputs
+config.json
+items.json
+items.default.backup.json
+*.local.json
+*.plist
+!templates/*.plist.tmpl

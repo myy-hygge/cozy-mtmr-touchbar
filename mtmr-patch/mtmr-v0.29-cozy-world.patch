@@ -1,0 +1,105 @@
+diff --git a/MTMR/ItemsParsing.swift b/MTMR/ItemsParsing.swift
+index 36c7008..718974f 100644
+--- a/MTMR/ItemsParsing.swift
++++ b/MTMR/ItemsParsing.swift
+@@ -177,6 +177,7 @@ enum ItemType: Decodable {
+     case cpu(refreshInterval: Double)
+     case codexToday(refreshInterval: Double)
+     case codexQuota(refreshInterval: Double)
++    case cozyPixelWorld
+     case dock(autoResize: Bool, filter: String?)
+     case volume
+     case brightness(refreshInterval: Double)
+@@ -245,6 +246,7 @@ enum ItemType: Decodable {
+         case cpu
+         case codexToday
+         case codexQuota
++        case cozyPixelWorld
+         case dock
+         case volume
+         case brightness
+@@ -308,6 +310,9 @@ enum ItemType: Decodable {
+             let refreshInterval = try container.decodeIfPresent(Double.self, forKey: .refreshInterval) ?? 10.0
+             self = .codexQuota(refreshInterval: refreshInterval)
+ 
++        case .cozyPixelWorld:
++            self = .cozyPixelWorld
++
+         case .dock:
+             let autoResize = try container.decodeIfPresent(Bool.self, forKey: .autoResize) ?? false
+             let filterRegexString = try container.decodeIfPresent(String.self, forKey: .filter)
+diff --git a/MTMR/TouchBarController.swift b/MTMR/TouchBarController.swift
+index 4880344..c168d3a 100644
+--- a/MTMR/TouchBarController.swift
++++ b/MTMR/TouchBarController.swift
+@@ -36,6 +36,8 @@ extension ItemType {
+             return "com.toxblh.mtmr.codexToday."
+         case .codexQuota(refreshInterval: _):
+             return "com.toxblh.mtmr.codexQuota."
++        case .cozyPixelWorld:
++            return "com.toxblh.mtmr.cozyPixelWorld."
+         case .dock(autoResize: _, filter: _):
+             return "com.toxblh.mtmr.dock"
+         case .volume:
+@@ -211,9 +213,13 @@ class TouchBarController: NSObject, NSTouchBarDelegate {
+         })
+ 
+         let usesBalancedLayout = centerIdentifiers.contains { identifier in
+-            guard let definition = itemDefinitions[identifier] else { return false }
+-            if case .codexToday = definition.type { return true }
+-            return false
++            guard items[identifier] != nil, let definition = itemDefinitions[identifier] else { return false }
++            switch definition.type {
++            case .codexToday, .cozyPixelWorld:
++                return true
++            default:
++                return false
++            }
+         }
+         if usesBalancedLayout {
+             basicView = BasicView(
+@@ -230,8 +236,14 @@ class TouchBarController: NSObject, NSTouchBarDelegate {
+         return true
+     }
+ 
+-    @objc func activeApplicationChanged(_: Notification) {
++    @objc func activeApplicationChanged(_ note: Notification) {
++        if note.name == NSWorkspace.didTerminateApplicationNotification {
++            lastTerminatedApp = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
++        } else {
++            lastTerminatedApp = nil
++        }
+         updateActiveApp()
++        lastTerminatedApp = nil
+     }
+ 
+     func updateActiveApp() {
+@@ -332,6 +344,8 @@ class TouchBarController: NSObject, NSTouchBarDelegate {
+         }
+     }
+ 
++    private var lastTerminatedApp: NSRunningApplication?
++
+     func createItems() {
+         let previousItems = items
+         let previousSwipeItems = Dictionary(uniqueKeysWithValues: swipeItems.map { ($0.identifier, $0) })
+@@ -341,6 +355,10 @@ class TouchBarController: NSObject, NSTouchBarDelegate {
+         for (index, identifier) in sourceIdentifiers.enumerated() {
+             guard let definition = itemDefinitions[identifier] else { continue }
+             var show = true
++
++            if case .cozyPixelWorld = definition.type {
++                show = CozyPixelWorldBarItem.shouldShow(excluding: lastTerminatedApp)
++            }
+             
+             if let frontApp = frontmostApplicationIdentifier {
+                 if case let .matchAppId(regexString)? = definition.additionalParameters[.matchAppId] {
+@@ -479,6 +497,8 @@ class TouchBarController: NSObject, NSTouchBarDelegate {
+             barItem = CodexTodayBarItem(identifier: identifier, refreshInterval: refreshInterval)
+         case let .codexQuota(refreshInterval: refreshInterval):
+             barItem = CodexQuotaBarItem(identifier: identifier, refreshInterval: refreshInterval)
++        case .cozyPixelWorld:
++            barItem = CozyPixelWorldBarItem(identifier: identifier)
+         case let .dock(autoResize: autoResize, filter: regexString):
+             if let regexString = regexString {
+                 guard let regex = try? NSRegularExpression(pattern: regexString, options: []) else {

@@ -1,0 +1,11 @@
+[
+  {
+    "type": "shellScriptTitledButton",
+    "align": "left",
+    "bordered": false,
+    "refreshInterval": 0.75,
+    "source": {
+      "inline": "/bin/cat __HOME__/.config/mtmr-touchbar/cache/active-app.json 2>/dev/null || true"
+    }
+  }
+]

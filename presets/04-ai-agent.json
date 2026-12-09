@@ -1,0 +1,17 @@
+[
+  {
+    "type": "shellScriptTitledButton",
+    "align": "center",
+    "bordered": true,
+    "refreshInterval": 0.75,
+    "source": {
+      "inline": "/bin/cat __HOME__/.config/mtmr-touchbar/cache/ai-status.json 2>/dev/null || true"
+    },
+    "action": "shellScript",
+    "executablePath": "__HOME__/.config/mtmr-touchbar/scripts/ai-action.sh",
+    "shellArguments": ["focus"],
+    "longAction": "shellScript",
+    "longExecutablePath": "__HOME__/.config/mtmr-touchbar/scripts/ai-action.sh",
+    "longShellArguments": ["cycle"]
+  }
+]

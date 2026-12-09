@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "modules": {
+    "system": true,
+    "cozyWorld": true,
+    "appSwitcher": true,
+    "activeApp": false,
+    "shortcuts": true,
+    "aiAgents": false,
+    "music": true
+  },
+  "appSwitcher": {
+    "maxVisibleApps": 5
+  },
+  "music": {
+    "showInBackground": true,
+    "onlyYtmRs": false,
+    "longTapBundleId": "",
+    "maxTitleLength": 26
+  },
+  "aiAgents": {
+    "completedDisplaySeconds": 20,
+    "errorDisplaySeconds": 45,
+    "staleActiveSeconds": 600,
+    "providers": {
+      "antigravity": {
+        "enabled": false,
+        "bundleId": "com.google.antigravity",
+        "displayName": "ANTIGRAVITY"
+      },
+      "opencode": {
+        "enabled": false,
+        "bundleId": "ai.opencode.desktop",
+        "displayName": "OPENCODE"
+      },
+      "codex": {
+        "enabled": false,
+        "bundleId": "com.openai.codex",
+        "displayName": "CODEX"
+      }
+    }
+  }
+}

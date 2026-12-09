@@ -1,0 +1,210 @@
+[
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "center",
+    "width": 44,
+    "bordered": true,
+    "matchAppId": "^(com\\.apple\\.Safari|com\\.google\\.Chrome|org\\.mozilla\\.firefox)$",
+    "image": { "systemName": "chevron.left" },
+    "action": "keyCombo",
+    "keycode": 48,
+    "modifiers": ["control", "shift"]
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "center",
+    "width": 44,
+    "bordered": true,
+    "matchAppId": "^(com\\.apple\\.Safari|com\\.google\\.Chrome|org\\.mozilla\\.firefox)$",
+    "image": { "systemName": "chevron.right" },
+    "action": "keyCombo",
+    "keycode": 48,
+    "modifiers": ["control"]
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "center",
+    "width": 44,
+    "bordered": true,
+    "matchAppId": "^(com\\.apple\\.Safari|com\\.google\\.Chrome|org\\.mozilla\\.firefox)$",
+    "image": { "systemName": "plus" },
+    "action": "keyCombo",
+    "keycode": 17,
+    "modifiers": ["command"]
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "center",
+    "width": 44,
+    "bordered": true,
+    "matchAppId": "^(com\\.apple\\.Safari|com\\.google\\.Chrome|org\\.mozilla\\.firefox)$",
+    "image": { "systemName": "xmark" },
+    "action": "keyCombo",
+    "keycode": 13,
+    "modifiers": ["command"]
+  },
+
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "center",
+    "width": 44,
+    "bordered": true,
+    "matchAppId": "^(com\\.apple\\.Terminal|com\\.googlecode\\.iterm2)$",
+    "image": { "systemName": "plus.square" },
+    "action": "keyCombo",
+    "keycode": 17,
+    "modifiers": ["command"]
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "center",
+    "width": 44,
+    "bordered": true,
+    "matchAppId": "^(com\\.apple\\.Terminal|com\\.googlecode\\.iterm2)$",
+    "image": { "systemName": "eraser" },
+    "action": "keyCombo",
+    "keycode": 40,
+    "modifiers": ["command"]
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "center",
+    "width": 44,
+    "bordered": true,
+    "matchAppId": "^(com\\.apple\\.Terminal|com\\.googlecode\\.iterm2)$",
+    "image": { "systemName": "macwindow.badge.plus" },
+    "action": "keyCombo",
+    "keycode": 45,
+    "modifiers": ["command"]
+  },
+
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "center",
+    "width": 44,
+    "bordered": true,
+    "matchAppId": "^com\\.microsoft\\.VSCode$",
+    "image": { "systemName": "terminal" },
+    "action": "keyCombo",
+    "keycode": 50,
+    "modifiers": ["control"]
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "center",
+    "width": 44,
+    "bordered": true,
+    "matchAppId": "^com\\.microsoft\\.VSCode$",
+    "image": { "systemName": "command" },
+    "action": "keyCombo",
+    "keycode": 35,
+    "modifiers": ["command", "shift"]
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "center",
+    "width": 44,
+    "bordered": true,
+    "matchAppId": "^com\\.microsoft\\.VSCode$",
+    "image": { "systemName": "magnifyingglass" },
+    "action": "keyCombo",
+    "keycode": 3,
+    "modifiers": ["command", "shift"]
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "center",
+    "width": 44,
+    "bordered": true,
+    "matchAppId": "^com\\.microsoft\\.VSCode$",
+    "image": { "systemName": "arrow.triangle.branch" },
+    "action": "keyCombo",
+    "keycode": 5,
+    "modifiers": ["control", "shift"]
+  },
+
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "center",
+    "width": 44,
+    "bordered": true,
+    "matchAppId": "^com\\.google\\.antigravity$",
+    "image": { "systemName": "terminal" },
+    "action": "keyCombo",
+    "keycode": 50,
+    "modifiers": ["control"]
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "center",
+    "width": 44,
+    "bordered": true,
+    "matchAppId": "^com\\.google\\.antigravity$",
+    "image": { "systemName": "command" },
+    "action": "keyCombo",
+    "keycode": 35,
+    "modifiers": ["command", "shift"]
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "center",
+    "width": 44,
+    "bordered": true,
+    "matchAppId": "^com\\.google\\.antigravity$",
+    "image": { "systemName": "magnifyingglass" },
+    "action": "keyCombo",
+    "keycode": 3,
+    "modifiers": ["command", "shift"]
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "center",
+    "width": 44,
+    "bordered": true,
+    "matchAppId": "^com\\.google\\.antigravity$",
+    "image": { "systemName": "sidebar.right" },
+    "action": "keyCombo",
+    "keycode": 31,
+    "modifiers": ["command", "option"]
+  },
+
+  {
+    "type": "previous",
+    "align": "center",
+    "width": 44,
+    "bordered": true,
+    "matchAppId": "^(io\\.github\\.grapedjuice\\.ytm-rs|com\\.apple\\.Music|com\\.spotify\\.client)$",
+    "image": { "systemName": "backward.fill" }
+  },
+  {
+    "type": "play",
+    "align": "center",
+    "width": 44,
+    "bordered": true,
+    "matchAppId": "^(io\\.github\\.grapedjuice\\.ytm-rs|com\\.apple\\.Music|com\\.spotify\\.client)$",
+    "image": { "systemName": "playpause.fill" }
+  },
+  {
+    "type": "next",
+    "align": "center",
+    "width": 44,
+    "bordered": true,
+    "matchAppId": "^(io\\.github\\.grapedjuice\\.ytm-rs|com\\.apple\\.Music|com\\.spotify\\.client)$",
+    "image": { "systemName": "forward.fill" }
+  }
+]

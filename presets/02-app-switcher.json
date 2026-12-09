@@ -1,0 +1,80 @@
+[
+  {
+    "type": "shellScriptTitledButton",
+    "align": "left",
+    "width": 36,
+    "bordered": false,
+    "refreshInterval": 0.8,
+    "source": {
+      "inline": "/bin/cat __HOME__/.config/mtmr-touchbar/cache/switcher/slot-0.json 2>/dev/null || true"
+    },
+    "action": "shellScript",
+    "executablePath": "__HOME__/.config/mtmr-touchbar/bin/mtmr-hub",
+    "shellArguments": ["--activate-slot", "0"]
+  },
+  {
+    "type": "shellScriptTitledButton",
+    "align": "left",
+    "width": 36,
+    "bordered": false,
+    "refreshInterval": 0.8,
+    "source": {
+      "inline": "/bin/cat __HOME__/.config/mtmr-touchbar/cache/switcher/slot-1.json 2>/dev/null || true"
+    },
+    "action": "shellScript",
+    "executablePath": "__HOME__/.config/mtmr-touchbar/bin/mtmr-hub",
+    "shellArguments": ["--activate-slot", "1"]
+  },
+  {
+    "type": "shellScriptTitledButton",
+    "align": "left",
+    "width": 36,
+    "bordered": false,
+    "refreshInterval": 0.8,
+    "source": {
+      "inline": "/bin/cat __HOME__/.config/mtmr-touchbar/cache/switcher/slot-2.json 2>/dev/null || true"
+    },
+    "action": "shellScript",
+    "executablePath": "__HOME__/.config/mtmr-touchbar/bin/mtmr-hub",
+    "shellArguments": ["--activate-slot", "2"]
+  },
+  {
+    "type": "shellScriptTitledButton",
+    "align": "left",
+    "width": 36,
+    "bordered": false,
+    "refreshInterval": 0.8,
+    "source": {
+      "inline": "/bin/cat __HOME__/.config/mtmr-touchbar/cache/switcher/slot-3.json 2>/dev/null || true"
+    },
+    "action": "shellScript",
+    "executablePath": "__HOME__/.config/mtmr-touchbar/bin/mtmr-hub",
+    "shellArguments": ["--activate-slot", "3"]
+  },
+  {
+    "type": "shellScriptTitledButton",
+    "align": "left",
+    "width": 36,
+    "bordered": false,
+    "refreshInterval": 0.8,
+    "source": {
+      "inline": "/bin/cat __HOME__/.config/mtmr-touchbar/cache/switcher/slot-4.json 2>/dev/null || true"
+    },
+    "action": "shellScript",
+    "executablePath": "__HOME__/.config/mtmr-touchbar/bin/mtmr-hub",
+    "shellArguments": ["--activate-slot", "4"]
+  },
+  {
+    "type": "shellScriptTitledButton",
+    "align": "left",
+    "width": 28,
+    "bordered": false,
+    "refreshInterval": 1.0,
+    "source": {
+      "inline": "/bin/cat __HOME__/.config/mtmr-touchbar/cache/switcher/more.json 2>/dev/null || true"
+    },
+    "action": "shellScript",
+    "executablePath": "__HOME__/.config/mtmr-touchbar/bin/mtmr-hub",
+    "shellArguments": ["--switcher-next-page"]
+  }
+]

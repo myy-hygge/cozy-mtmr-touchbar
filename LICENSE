@@ -1,0 +1,49 @@
+MIT License
+
+Copyright (c) 2026 Cozy MTMR Touch Bar Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+===============================================================================
+THIRD-PARTY LICENSES AND UPSTREAM ATTRIBUTION
+===============================================================================
+
+1. MTMR (My TouchBar. My Rules)
+   Upstream repository: https://github.com/Toxblh/MTMR
+   Reference version:   v0.29 (commit 6c58d0bfc51bcdac2c47730136771822bc95c465)
+   License:             MIT License
+   Copyright (c) 2018 Anton Palgunov
+
+   This repository does NOT redistribute the full upstream MTMR source tree or
+   compiled MTMR binaries. Instead, `mtmr-patch/mtmr-v0.29-cozy-world.patch`
+   contains a minimal unified diff modifying upstream `MTMR/ItemsParsing.swift`
+   and `MTMR/TouchBarController.swift`, accompanied by the original widget file
+   `mtmr-patch/CozyPixelWorldBarItem.swift`. All upstream MTMR code remains the
+   property of its original copyright holders under the MIT License.
+
+2. Cozy Pixel World Sprites (`cozy-world/assets/**/*.png`)
+   All 104 pixel-art PNG sprites in this repository are original assets
+   deterministically generated from scratch by `cozy-world/scripts/generate-assets.py`
+   and `cozy-world/scripts/generate-animals.py` (Python standard library only).
+   No third-party sprite sheets or external artwork are included.
+
+3. macOS System Icons & Frameworks
+   SF Symbols referenced by name in preset JSON files and macOS frameworks
+   linked at build/runtime remain the property of Apple Inc. and are not
+   redistributed in this repository.
