@@ -88,12 +88,18 @@ All five animals run independent state machines with occasional social encounter
 
 ## Installation
 
-1. **Preview the installation without changing anything:**
+1. **Clone this repository:**
+   ```bash
+   git clone https://github.com/myy-hygge/cozy-mtmr-touchbar.git
+   cd cozy-mtmr-touchbar
+   ```
+
+2. **Preview the installation without changing anything:**
    ```bash
    ./install.sh --dry-run
    ```
 
-2. **Install Cozy MTMR Touch Bar (core experience: App Switcher + Cozy Pixel World + System + Music + Shortcuts):**
+3. **Install Cozy MTMR Touch Bar (core experience: App Switcher + Cozy Pixel World + System + Music + Shortcuts):**
    ```bash
    ./install.sh
    ```
@@ -105,7 +111,7 @@ All five animals run independent state machines with occasional social encounter
    - Disable MTMR's Sparkle automatic update checks so stock updates do not overwrite the patched build.
    - Install and start the `com.cozytouchbar.mtmr-hub` LaunchAgent and activate your Touch Bar preset.
 
-3. **Grant Accessibility permission:**
+4. **Grant Accessibility permission:**
    - Open **System Settings → Privacy & Security → Accessibility** and enable **MTMR**.
    - If **MTMR** was already listed before patching, remove it with `–` and re-add `/Applications/MTMR.app` (ad-hoc signing changes the app's code signature hash).
 
