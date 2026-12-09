@@ -9,7 +9,15 @@ An experimental community customization for [MTMR (My TouchBar. My Rules)](https
 
 ## Preview
 
-*Screenshots and animated demo GIFs of Cozy Pixel World, the five animated animals, and the Dynamic App Switcher will be added here in a later release.*
+### Cozy Pixel World — Time-of-Day Touch Bar Panorama
+*Rendered directly from the repository's 104 pixel-art sprites and `CozyPixelWorldBarItem.swift` `720×30` layout across Morning, Afternoon, Evening, and Night atmospheres:*
+
+![Cozy Pixel World Touch Bar Panorama](docs/assets/cozy-world-touchbar-preview.png)
+
+### Five Animated Village Animals
+*Cat, Rabbit, Bird, Hedgehog, and Fox animation states (rendered directly from `cozy-world/assets/`):*
+
+![Five Animated Village Animals Lineup](docs/assets/animals-lineup.png)
 
 ---
 
