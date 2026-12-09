@@ -9,6 +9,11 @@ An experimental community customization for [MTMR (My TouchBar. My Rules)](https
 
 ## Preview
 
+### Active Workspace, AI Status, System Controls & Empty-Desktop Transition
+*Composite UI preview rendered from the repository's preset layout, SF Symbols, `mtmr-hub` indicator styling, and Cozy Pixel World sprites:*
+
+![Active Workspace, Browser, and Empty Desktop Touch Bar States](docs/assets/active-touchbar-preview.png)
+
 ### Cozy Pixel World — Time-of-Day Touch Bar Panorama
 *Rendered directly from the repository's 104 pixel-art sprites and `CozyPixelWorldBarItem.swift` `720×30` layout across Morning, Afternoon, Evening, and Night atmospheres:*
 
