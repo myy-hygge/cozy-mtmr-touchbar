@@ -115,7 +115,11 @@ def main(argv: list[str] | None = None) -> int:
 
     config = load_json(config_path)
     modules = config.get("modules", {})
+    default_install_dir = str(Path(args.install_home) / ".config" / "mtmr-touchbar")
     replacements = {
+        "__HOME__/.config/mtmr-touchbar": str(base_dir)
+        if str(base_dir) != default_install_dir
+        else default_install_dir,
         "__HOME__": args.install_home,
     }
 

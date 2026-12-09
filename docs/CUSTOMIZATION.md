@@ -3,7 +3,7 @@
 All runtime behavior is driven by plain JSON files (`config.default.json`, `presets/*.json`, and `cozy-world/world.json`).
 
 > [!NOTE]
-> During this source-packaging phase, no automated installer is included. The paths below reference the standard future installation directory (`$MTMR_TOUCHBAR_DIR`, defaulting to `~/.config/mtmr-touchbar`).
+> The paths below reference the installation directory (`$MTMR_TOUCHBAR_DIR`, defaulting to `~/.config/mtmr-touchbar`). After editing `config.json` modules, run `~/.config/mtmr-touchbar/scripts/build-preset.py` to hot-reload MTMR in-place.
 
 ---
 

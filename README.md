@@ -2,8 +2,8 @@
 
 An experimental community customization for [MTMR (My TouchBar. My Rules)](https://github.com/Toxblh/MTMR) that combines a native Swift utility daemon (`mtmr-hub`) with a custom animated 16-bit pixel-art Touch Bar environment (**Cozy Pixel World**) and a **Dynamic App Switcher**.
 
-> [!IMPORTANT]
-> **Installation Not Yet Available:** This repository currently contains the packaged source code, MTMR `v0.29` patch, pixel-art assets, modular presets, and technical documentation. An automated installer and uninstaller have **not** been implemented yet. Do not overwrite an existing working MTMR installation until the installation phase is complete.
+> [!NOTE]
+> **Experimental Community Customization:** Cozy MTMR Touch Bar patches upstream [MTMR `v0.29`](https://github.com/Toxblh/MTMR/releases/tag/v0.29) locally via Xcode Command Line Tools. Always preview with `./install.sh --dry-run` first; the installer backs up your stock `MTMR.app` and `items.json` and asks for explicit confirmation before replacing `/Applications/MTMR.app`.
 
 ---
 
@@ -75,14 +75,70 @@ All five animals run independent state machines with occasional social encounter
 
 ---
 
-## Prerequisites (For Future Installation)
+## Prerequisites
 
 - A MacBook Pro with a physical Touch Bar.
 - macOS 12.0 or later (currently verified on macOS 14 Intel).
-- Official [MTMR `v0.29`](https://github.com/Toxblh/MTMR/releases/tag/v0.29) (used as the upstream reference base for the source patch).
-- **Xcode Command Line Tools** (`swiftc`, `clang`, `git`) for compiling `mtmr-hub` and the patched MTMR binary locally.
+- Official [MTMR `v0.29`](https://github.com/Toxblh/MTMR/releases/tag/v0.29) installed in `/Applications/MTMR.app`.
+- **Xcode Command Line Tools** (`xcode-select --install`) for compiling `mtmr-hub` and the patched MTMR binary locally (no full `Xcode.app` required).
 - **Python 3** (standard library only; no third-party pip packages required).
 - **macOS Accessibility permission** for MTMR (required for contextual `keyCombo` shortcuts and media `hidKey` actions).
+
+---
+
+## Installation
+
+1. **Preview the installation without changing anything:**
+   ```bash
+   ./install.sh --dry-run
+   ```
+
+2. **Install Cozy MTMR Touch Bar (core experience: App Switcher + Cozy Pixel World + System + Music + Shortcuts):**
+   ```bash
+   ./install.sh
+   ```
+   The installer will:
+   - Copy presets, pixel-art assets, scripts, and hub source into `~/.config/mtmr-touchbar/`.
+   - Compile `mtmr-hub` natively for your Mac's architecture.
+   - Back up your existing `/Applications/MTMR.app` and `~/Library/Application Support/MTMR/items.json`.
+   - Clone upstream MTMR `v0.29`, apply `mtmr-patch/mtmr-v0.29-cozy-world.patch`, compile and ad-hoc sign a staged build, and ask for explicit confirmation before replacing `/Applications/MTMR.app`.
+   - Disable MTMR's Sparkle automatic update checks so stock updates do not overwrite the patched build.
+   - Install and start the `com.cozytouchbar.mtmr-hub` LaunchAgent and activate your Touch Bar preset.
+
+3. **Grant Accessibility permission:**
+   - Open **System Settings → Privacy & Security → Accessibility** and enable **MTMR**.
+   - If **MTMR** was already listed before patching, remove it with `–` and re-add `/Applications/MTMR.app` (ad-hoc signing changes the app's code signature hash).
+
+### Optional Installer Flags
+
+| Flag | Purpose |
+| :--- | :--- |
+| `--no-cozy-world` | Keep stock `/Applications/MTMR.app` (installs App Switcher, System, Music, and Shortcuts without Cozy Pixel World) |
+| `--music-app <BUNDLE_ID>` | Set a fixed app for music pill long-tap (e.g., `com.apple.Music`, `com.spotify.client`, `io.github.grapedjuice.ytm-rs`) |
+| `--ytm-rs-only` | Filter Now Playing strictly to `ytm-rs` and set long-tap to `io.github.grapedjuice.ytm-rs` |
+| `--with-antigravity` | Opt-in: enable AI status and merge hook into `~/.gemini/config/hooks.json` (preserves other hooks) |
+| `--with-opencode` | Opt-in: enable AI status and symlink `~/.config/opencode/plugins/mtmr-status.js` |
+| `--with-codex` | Opt-in: enable Codex provider and print the `~/.codex/config.toml` `notify` line |
+| `--yes` | Skip interactive confirmation prompts |
+
+### Verification
+```bash
+launchctl print "gui/$(id -u)/com.cozytouchbar.mtmr-hub" | head -n 20
+cat ~/.config/mtmr-touchbar/cache/switcher/slots.json
+```
+Close or minimize all non-Finder apps to verify Cozy Pixel World appears; open any app to confirm the Dynamic App Switcher returns.
+
+### Rollback & Uninstallation
+```bash
+# Preview rollback actions first
+./uninstall.sh --dry-run
+
+# Restore stock MTMR.app, restore original items.json, unload LaunchAgent, and clean managed hooks
+./uninstall.sh
+
+# Optional: also delete ~/.config/mtmr-touchbar/ after rollback
+./uninstall.sh --purge
+```
 
 ---
 

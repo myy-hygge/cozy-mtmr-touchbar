@@ -8,9 +8,11 @@ This guide explains how to inspect, validate, and contribute to **Cozy MTMR Touc
 
 ```text
 cozy-mtmr-touchbar/
-├── README.md                                  # Public overview and compatibility status
+├── README.md                                  # Public overview, installation, and compatibility status
 ├── LICENSE                                    # MIT License + upstream MTMR attribution
 ├── .gitignore                                 # Excludes caches, logs, binaries, backups, local configs
+├── install.sh                                 # Safe, flag-driven installer with backups & confirmation
+├── uninstall.sh                               # Clean rollback & uninstaller
 ├── config.default.json                        # Portable default configuration
 ├── presets/                                   # Modular MTMR JSON fragments (__HOME__ placeholders)
 │   ├── 01-system.json
@@ -24,7 +26,8 @@ cozy-mtmr-touchbar/
 │   └── mtmr-hub.swift                         # Native Swift event daemon & CLI
 ├── mtmr-patch/
 │   ├── mtmr-v0.29-cozy-world.patch            # Minimal unified diff against Toxblh/MTMR v0.29
-│   └── CozyPixelWorldBarItem.swift            # Custom native Cozy Pixel World widget
+│   ├── CozyPixelWorldBarItem.swift            # Custom native Cozy Pixel World widget
+│   └── build-mtmr.sh                          # Portable CLT-only compiler for patched MTMR v0.29
 ├── cozy-world/
 │   ├── world.json                             # Runtime scene & animal parameters
 │   ├── assets/                                # 104 deterministic 16-bit RGBA PNG sprites
@@ -72,6 +75,25 @@ TARGET="${ARCH}-apple-macos12.0"
 ## 3. Safe Local Validation Commands
 
 All commands below run purely in memory or inside temporary `/tmp` directories and **never** modify `~/.config/mtmr-touchbar/`, `/Applications/MTMR.app`, `~/Library/Application Support/MTMR/`, or `~/Library/LaunchAgents/`.
+
+### Test Installer & Uninstaller in a Fully Isolated Temporary Sandbox
+```bash
+SANDBOX="$(mktemp -d /tmp/cozy-sandbox.XXXXXX)"
+HOME="$SANDBOX/home" ./install.sh \
+  --yes --no-launch \
+  --install-dir "$SANDBOX/install" \
+  --mtmr-app "$SANDBOX/MTMR.app" \
+  --mtmr-config-dir "$SANDBOX/mtmr-config" \
+  --launch-agents-dir "$SANDBOX/LaunchAgents" \
+  --no-cozy-world
+HOME="$SANDBOX/home" ./uninstall.sh \
+  --yes --no-launch --purge \
+  --install-dir "$SANDBOX/install" \
+  --mtmr-app "$SANDBOX/MTMR.app" \
+  --mtmr-config-dir "$SANDBOX/mtmr-config" \
+  --launch-agents-dir "$SANDBOX/LaunchAgents"
+rm -rf "$SANDBOX"
+```
 
 ### Validate the MTMR `v0.29` Patch in a Temporary Checkout
 ```bash
